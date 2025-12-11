@@ -13,7 +13,7 @@ function searchStock(identifier) {
         return result
     }
 
-    function filterStocksByPrice(givenPrice, above) {
+function filterStocksByPrice(givenPrice, above) {
 
         if (typeof(givenPrice) !== 'number') {
             return 'Invalid input 1'}
@@ -38,3 +38,18 @@ function searchStock(identifier) {
     return result
 }
 
+function operateOnStock(operation, identifier) {
+    while (operation !== "buy" && operation !== "sell") {
+        operation = input("Enter buy or sell")
+    }
+    let flag = false
+    while (flag === false) {
+        stockMarket.stocks.forEach ((i) => {
+        if (i.id === identifier || i.name === identifier) {
+            flag = true
+        }
+        })
+    if (flag === false) {
+        identifier = input("Enter id nor name")
+    }}
+    }
